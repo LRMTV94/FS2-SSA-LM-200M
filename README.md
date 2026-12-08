@@ -114,9 +114,11 @@ The 95% intervals of a single accuracy are about ±2.0 points on ARC-Easy, ±2.2
 
 </div>
 
-At 200M every gap is resolved, by both accuracies and by the margin, the log-likelihood of the right answer minus that of the best wrong one. Both models gain from size, on the mean of `acc_norm` 3.24 points the dense control and 2.36 the spiking model, which at 200M is ahead of the dense control of 94M on ARC-Easy and HellaSwag and level on PIQA, by 1.81, 1.08 and 0.06 points (from the accuracies, not paired). The margins grow more than the accuracies: on HellaSwag, whose answers are whole sentences, the dense control is ahead by 1.71 nats per question against 1.00 at 94M, and on ARC-Easy and PIQA by about a third of a nat. All four models stay close to chance on HellaSwag, 27 to 31% against 25%.
+At 200M every gap is **resolved**, by both accuracies and by the margin, the log-likelihood of the right answer minus that of the best wrong one. Both models gain from size, on the mean of `acc_norm` 3.24 points the dense control and 2.36 the spiking model, which at 200M is ahead of the dense control of 94M on ARC-Easy and HellaSwag and level on PIQA, by 1.81, 1.08 and 0.06 points (from the accuracies, not paired). 
 
-The spiking model is simulated on the GPU in float32: on one A100 its requests took 2.2 hours, those of the dense control 14 minutes. Every question of both models, with the log-likelihood of every choice, is in `v1.0.0/results/zero_shot`, together with the report printed by the script.
+The margins grow more than the accuracies: on HellaSwag, whose answers are whole sentences, the dense control is ahead by 1.71 nats per question against 1.00 at 94M, and on ARC-Easy and PIQA by about a third of a nat. All four models stay close to chance on HellaSwag, 27 to 31% against 25%.
+
+Every question of both models, with the log-likelihood of every choice, is in `v1.0.0/results/zero_shot`, together with the report printed by the script.
 
 ---
 
