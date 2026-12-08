@@ -141,7 +141,11 @@ The spiking model is simulated on the GPU in float32: on one A100 its requests t
 
 </div>
 
-On rep-4 and on the reference loss a difference below zero favours the spiking model; on the PMI a difference above zero means that it holds the topic more. The intervals are at 95%, from the spread between prompts, since the five continuations of one prompt are not independent. The spiking model loops less in every group, and on the validation documents it loops in 8.0% of its continuations against 21.3%. GPT-2 large finds its continuations less likely by 0.29 nats per token, but the reference loss follows the loops, which are easy to predict: at 94M its correlation with rep-4 was $-0.81$ ([docs/v2.3.md](https://github.com/LRMTV94/FS-SSA-LM-100M/blob/main/docs/v2.3.md#fluency-test-twice)), so part of the margin of the dense control may come from its loops, and the comparison at equal rep-4 is in the [roadmap](#roadmap). The PMI is the same within 0.011 nats per token over the 30 prompts; on the prompts written by hand the dense control holds the topic a little more, by 0.023. Both models stay far from the human continuations, which loop less and hold the topic more, at a higher reference loss. Every continuation, with a copy in random order for a blind reading and its key, is in `v1.0.0/results/fluency`.
+On rep-4 and on the reference loss a difference below zero favours the spiking model; on the PMI a difference above zero means that it holds the topic more. The intervals are at 95%, from the spread between prompts, since the five continuations of one prompt are not independent. 
+
+The spiking model **loops less** in every group, and on the validation documents it loops in 8.0% of its continuations against 21.3%. GPT-2 large finds its continuations less likely by 0.29 nats per token, but the reference loss follows the loops, which are easy to predict: at 94M its correlation with rep-4 was $-0.81$ ([docs/v2.3.md](https://github.com/LRMTV94/FS-SSA-LM-100M/blob/main/docs/v2.3.md#fluency-test-twice)), so part of the margin of the dense control may come from its loops, and the comparison at equal rep-4 is in the [roadmap](#roadmap). 
+
+The PMI is the same within 0.011 nats per token over the 30 prompts; on the prompts written by hand the dense control holds the topic a little more, by 0.023. Both models stay far from the human continuations, which loop less and hold the topic more, at a higher reference loss. Every continuation, with a copy in random order for a blind reading and its key, is in `v1.0.0/results/fluency`.
 
 ---
 
@@ -218,7 +222,9 @@ At 200M both models are drawn to the plural after a long attractor: on the teach
 
 </div>
 
-Both runs share one setting, that of v2.2 to v2.4 with twice the steps: 20,000 steps of 64 sequences of 1024 tokens, 1.31B tokens in all, AdamW with $\beta = (0.9, 0.999)$ and weight decay 0.15, peak learning rate $10^{-3}$ after 500 warmup steps with a cosine down to $10^{-4}$, gradient clipping at 1.0, seed 1. The spiking model narrows its surrogate gradient from $1.5\,s$ to $1.0\,s$ with the learning rate, as in v2.2. The dense control keeps the name of the dense control of v2.4.0. The data are the first 500M tokens of FineWeb-Edu (`sample-10BT`) in the GPT-2 BPE, 450M to train and 50M to validate, and every evaluation averages 640 sequences drawn from the validation split. That is about 6.5 tokens per parameter, a third of the 20 of a compute-optimal run (Hoffmann et al., 2022): the two models are trained on the same budget, and neither to its optimum. Each run trained on one A100; the spiking model takes about 30 GB of memory with micro-batches of 2 sequences, accumulated to 64 per step.
+Both runs share one setting, that of v2.2 to v2.4 with twice the steps: 20,000 steps of 64 sequences of 1024 tokens, 1.31B tokens in all, AdamW with $\beta = (0.9, 0.999)$ and weight decay 0.15, peak learning rate $10^{-3}$ after 500 warmup steps with a cosine down to $10^{-4}$, gradient clipping at 1.0, seed 1. The spiking model narrows its surrogate gradient from $1.5\,s$ to $1.0\,s$ with the learning rate, as in v2.2. 
+
+The dense control keeps the name of the dense control of v2.4.0. The data are the first 500M tokens of FineWeb-Edu (`sample-10BT`) in the GPT-2 BPE, 450M to train and 50M to validate, and every evaluation averages 640 sequences drawn from the validation split. That is about 6.5 tokens per parameter, a third of the 20 of a compute-optimal run (Hoffmann et al., 2022): the two models are trained on the same budget, and neither to its optimum. Each run trained on one A100; the spiking model takes about 30 GB of memory with micro-batches of 2 sequences, accumulated to 64 per step.
 
 ---
 
