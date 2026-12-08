@@ -31,11 +31,11 @@ This repository is the next step of its [roadmap](https://github.com/LRMTV94/FS-
 
 2. **The spiking model scales.** From 94M to 200M parameters, and from 655M to 1.31B tokens, it gains 0.236 nats, the dense model 0.253. At 200M it is ahead of the dense control of 94M: 30.08 against 31.67 in perplexity, 43.18 against 42.20 on the mean accuracy of the three benchmarks.
 
-3. **The gap rises once, between steps 8,000 and 12,000, then holds.** At equal steps the spiking model is behind by 0.16 nats on average from step 1,500 to step 8,000 and by 0.21 from step 12,000 to the end; over the windows of v2.4.0, at the same fractions of the schedule, by 0.157, 0.188 and 0.208. Over the second half of the schedule the trend is $+0.001 \pm 0.002$ nats per 1,000 steps, and from step 15,000 to their best the two runs gain the same, 0.077 and 0.074 nats. At 94M the gap was level from step 1,500, with no such rise. Details under [The gap through training](#the-gap-through-training).
+3. **The gap rises once, between steps 8,000 and 12,000, then holds.** At equal steps the spiking model is behind by 0.16 nats on average from step 1,500 to step 8,000 and by 0.21 from step 12,000 to the end; over the windows of v2.4.0, at the same fractions of the schedule, by 0.157, 0.188 and 0.208. Over the second half of the schedule the trend is +0.001 ± 0.002 nats per 1,000 steps, and from step 15,000 to their best the two runs gain the same, 0.077 and 0.074 nats. At 94M the gap was level from step 1,500, with no such rise. Details under [The gap through training](#the-gap-through-training).
 
-4. **On the benchmarks the dense control is ahead by about two points.** Zero-shot, with the accuracy normalised by the length of the answer, the dense control leads on ARC-Easy, PIQA and HellaSwag: **45.44** against **43.18** on the mean of the three. Paired question by question the gap is resolved on every task and on the mean, $+2.26 \pm 0.82$ points, against $+1.38 \pm 0.81$ at 94M; the two gaps differ by $+0.88 \pm 1.16$ points, inside their interval. Both models gain from size, the dense control 3.24 points and the spiking model 2.36. Details under [Zero-shot benchmarks](#zero-shot-benchmarks).
+4. **On the benchmarks the dense control is ahead by about two points.** Zero-shot, with the accuracy normalised by the length of the answer, the dense control leads on ARC-Easy, PIQA and HellaSwag: **45.44** against **43.18** on the mean of the three. Paired question by question the gap is resolved on every task and on the mean, +2.26 ± 0.82 points, against +1.38 ± 0.81 at 94M; the two gaps differ by +0.88 ± 1.16 points, inside their interval. Both models gain from size, the dense control 3.24 points and the spiking model 2.36. Details under [Zero-shot benchmarks](#zero-shot-benchmarks).
 
-5. **The spiking model loops less, and GPT-2 large prefers the dense text.** In the paired fluency test, 30 prompts with 5 continuations each, 6.0% of the continuations of the spiking model loop, against 15.3% of those of the dense control, and its rep-4 is lower by $0.066 \pm 0.030$. GPT-2 large finds the dense continuations more likely by $0.29 \pm 0.09$ nats per token, a margin part of which may come from the loops of the dense control, easy to predict. The two hold the topic of the prompt alike. Details under [Fluency test](#fluency-test).
+5. **The spiking model loops less, and GPT-2 large prefers the dense text.** In the paired fluency test, 30 prompts with 5 continuations each, 6.0% of the continuations of the spiking model loop, against 15.3% of those of the dense control, and its rep-4 is lower by 0.066 ± 0.030. GPT-2 large finds the dense continuations more likely by 0.29 ± 0.09 nats per token, a margin part of which may come from the loops of the dense control, easy to predict. The two hold the topic of the prompt alike. Details under [Fluency test](#fluency-test).
 
 6. **Neither model binds, and both are drawn to the plural.** After *"The teacher, along with the students who had arrived early that morning from the neighbouring village,"* both prefer `were`, the spiking model by 0.70 nats and the dense control by 0.45, where v2.3 at 94M preferred `was` by 1.32. In the four orderings of the binding prompt neither follows the name asked. Details under [Qualitative probing](#qualitative-probing).
 
@@ -99,18 +99,18 @@ Both runs draw their 1.31B tokens from a training split of 450M, 2.9 passes on a
 
 </div>
 
-The 95% intervals of a single accuracy are about $\pm 2.0$ points on ARC-Easy, $\pm 2.2$ on PIQA and $\pm 0.9$ on HellaSwag. Since the two models of each size answer the same questions, they are compared question by question:
+The 95% intervals of a single accuracy are about ±2.0 points on ARC-Easy, ±2.2 on PIQA and ±0.9 on HellaSwag. Since the two models of each size answer the same questions, they are compared question by question:
 
 <div align="center">
 
 | paired, dense control minus spiking model | ARC-Easy | PIQA | HellaSwag | mean of the three |
 | :--- | :---: | :---: | :---: | :---: |
-| acc_norm, points, ~200M | $+2.69 \pm 1.58$ | $+2.56 \pm 1.79$ | $+1.52 \pm 0.64$ | $+2.26 \pm 0.82$ |
-| acc_norm, points, ~94M | $+1.68 \pm 1.58$ | $+1.47 \pm 1.74$ | $+0.98 \pm 0.60$ | $+1.38 \pm 0.81$ |
-| acc, points, ~200M | $+2.23 \pm 1.86$ | $+2.61 \pm 1.72$ | $+0.88 \pm 0.48$ | $+1.91 \pm 0.86$ |
-| acc, points, ~94M | $+1.98 \pm 1.77$ | $+0.49 \pm 1.67$ | $+0.28 \pm 0.47$ | $+0.92 \pm 0.83$ |
-| margin, nats, ~200M | $+0.327 \pm 0.109$ | $+0.338 \pm 0.185$ | $+1.709 \pm 0.148$ | |
-| margin, nats, ~94M | $+0.203 \pm 0.095$ | $+0.105 \pm 0.179$ | $+1.003 \pm 0.144$ | |
+| acc_norm, points, ~200M | +2.69 ± 1.58 | +2.56 ± 1.79 | +1.52 ± 0.64 | +2.26 ± 0.82 |
+| acc_norm, points, ~94M | +1.68 ± 1.58 | +1.47 ± 1.74 | +0.98 ± 0.60 | +1.38 ± 0.81 |
+| acc, points, ~200M | +2.23 ± 1.86 | +2.61 ± 1.72 | +0.88 ± 0.48 | +1.91 ± 0.86 |
+| acc, points, ~94M | +1.98 ± 1.77 | +0.49 ± 1.67 | +0.28 ± 0.47 | +0.92 ± 0.83 |
+| margin, nats, ~200M | +0.327 ± 0.109 | +0.338 ± 0.185 | +1.709 ± 0.148 | |
+| margin, nats, ~94M | +0.203 ± 0.095 | +0.105 ± 0.179 | +1.003 ± 0.144 | |
 
 </div>
 
@@ -134,16 +134,14 @@ The spiking model is simulated on the GPU in float32: on one A100 its requests t
 
 | paired, spiking model minus dense control | rep-4 | reference loss, nats per token | PMI, nats per token | prompts |
 | :--- | :---: | :---: | :---: | :---: |
-| the three prompts of `generate.py` | $-0.080 \pm 0.053$ | $+0.129 \pm 0.291$ | $-0.016 \pm 0.065$ | 3 |
-| written by hand | $-0.050 \pm 0.061$ | $+0.289 \pm 0.162$ | $-0.023 \pm 0.015$ | 12 |
-| beginnings of validation documents | $-0.076 \pm 0.041$ | $+0.324 \pm 0.147$ | $-0.001 \pm 0.020$ | 15 |
-| all | $-0.066 \pm 0.030$ | $+0.291 \pm 0.094$ | $-0.011 \pm 0.012$ | 30 |
+| the three prompts of `generate.py` | -0.080 ± 0.053 | +0.129 ± 0.291 | -0.016 ± 0.065 | 3 |
+| written by hand | -0.050 ± 0.061 | +0.289 ± 0.162 | -0.023 ± 0.015 | 12 |
+| beginnings of validation documents | -0.076 ± 0.041 | +0.324 ± 0.147 | -0.001 ± 0.020 | 15 |
+| all | -0.066 ± 0.030 | +0.291 ± 0.094 | -0.011 ± 0.012 | 30 |
 
 </div>
 
-On rep-4 and on the reference loss a difference below zero favours the spiking model; on the PMI a difference above zero means that it holds the topic more. The intervals are at 95%, from the spread between prompts, since the five continuations of one prompt are not independent. The spiking model loops less in every group, and on the validation documents it loops in 8.0% of its continuations against 21.3%. GPT-2 large finds its continuations less likely by 0.29 nats per token, but the reference loss follows the loops, which are easy to predict: at 94M its correlation with rep-4 was $-0.81$ ([docs/v2.3.md](https://github.com/LRMTV94/FS-SSA-LM-100M/blob/main/docs/v2.3.md#fluency-test-twice)), so part of the margin of the dense control may come from its loops, and the comparison at equal rep-4 is in the [roadmap](#roadmap). The PMI is the same within 0.011 nats per token over the 30 prompts; on the prompts written by hand the dense control holds the topic a little more, by 0.023. 
-
-Both models stay far from the human continuations, which loop less and hold the topic more, at a higher reference loss. Every continuation, with a copy in random order for a blind reading and its key, is in `v1.0.0/results/fluency`.
+On rep-4 and on the reference loss a difference below zero favours the spiking model; on the PMI a difference above zero means that it holds the topic more. The intervals are at 95%, from the spread between prompts, since the five continuations of one prompt are not independent. The spiking model loops less in every group, and on the validation documents it loops in 8.0% of its continuations against 21.3%. GPT-2 large finds its continuations less likely by 0.29 nats per token, but the reference loss follows the loops, which are easy to predict: at 94M its correlation with rep-4 was $-0.81$ ([docs/v2.3.md](https://github.com/LRMTV94/FS-SSA-LM-100M/blob/main/docs/v2.3.md#fluency-test-twice)), so part of the margin of the dense control may come from its loops, and the comparison at equal rep-4 is in the [roadmap](#roadmap). The PMI is the same within 0.011 nats per token over the 30 prompts; on the prompts written by hand the dense control holds the topic a little more, by 0.023. Both models stay far from the human continuations, which loop less and hold the topic more, at a higher reference loss. Every continuation, with a copy in random order for a blind reading and its key, is in `v1.0.0/results/fluency`.
 
 ---
 
@@ -220,9 +218,7 @@ At 200M both models are drawn to the plural after a long attractor: on the teach
 
 </div>
 
-Both runs share one setting, that of v2.2 to v2.4 with twice the steps: 20,000 steps of 64 sequences of 1024 tokens, 1.31B tokens in all, AdamW with $\beta = (0.9, 0.999)$ and weight decay 0.15, peak learning rate $10^{-3}$ after 500 warmup steps with a cosine down to $10^{-4}$, gradient clipping at 1.0, seed 1. The spiking model narrows its surrogate gradient from $1.5\,s$ to $1.0\,s$ with the learning rate, as in v2.2. The dense control keeps the name of the dense control of v2.4.0. 
-
-The data are the first 500M tokens of FineWeb-Edu (`sample-10BT`) in the GPT-2 BPE, 450M to train and 50M to validate, and every evaluation averages 640 sequences drawn from the validation split. That is about 6.5 tokens per parameter, a third of the 20 of a compute-optimal run (Hoffmann et al., 2022): the two models are trained on the same budget, and neither to its optimum. Each run trained on one A100; the spiking model takes about 30 GB of memory with micro-batches of 2 sequences, accumulated to 64 per step.
+Both runs share one setting, that of v2.2 to v2.4 with twice the steps: 20,000 steps of 64 sequences of 1024 tokens, 1.31B tokens in all, AdamW with $\beta = (0.9, 0.999)$ and weight decay 0.15, peak learning rate $10^{-3}$ after 500 warmup steps with a cosine down to $10^{-4}$, gradient clipping at 1.0, seed 1. The spiking model narrows its surrogate gradient from $1.5\,s$ to $1.0\,s$ with the learning rate, as in v2.2. The dense control keeps the name of the dense control of v2.4.0. The data are the first 500M tokens of FineWeb-Edu (`sample-10BT`) in the GPT-2 BPE, 450M to train and 50M to validate, and every evaluation averages 640 sequences drawn from the validation split. That is about 6.5 tokens per parameter, a third of the 20 of a compute-optimal run (Hoffmann et al., 2022): the two models are trained on the same budget, and neither to its optimum. Each run trained on one A100; the spiking model takes about 30 GB of memory with micro-batches of 2 sequences, accumulated to 64 per step.
 
 ---
 
