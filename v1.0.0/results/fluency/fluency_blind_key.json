@@ -1,0 +1,602 @@
+{
+ "0.0": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "0.1": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "0.2": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "0.3": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "0.4": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "1.0": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "1.1": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "1.2": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "1.3": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "1.4": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "2.0": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "2.1": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "2.2": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "2.3": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "2.4": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "3.0": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "3.1": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "3.2": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "3.3": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "3.4": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "4.0": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "4.1": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "4.2": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "4.3": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "4.4": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "5.0": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "5.1": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "5.2": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "5.3": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "5.4": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "6.0": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "6.1": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "6.2": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "6.3": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "6.4": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "7.0": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "7.1": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "7.2": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "7.3": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "7.4": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "8.0": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "8.1": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "8.2": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "8.3": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "8.4": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "9.0": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "9.1": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "9.2": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "9.3": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "9.4": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "10.0": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "10.1": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "10.2": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "10.3": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "10.4": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "11.0": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "11.1": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "11.2": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "11.3": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "11.4": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "12.0": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "12.1": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "12.2": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "12.3": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "12.4": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "13.0": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "13.1": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "13.2": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "13.3": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "13.4": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "14.0": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "14.1": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "14.2": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "14.3": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "14.4": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "15.0": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "15.1": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "15.2": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "15.3": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "15.4": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "16.0": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "16.1": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "16.2": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "16.3": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "16.4": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "17.0": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "17.1": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "17.2": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "17.3": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "17.4": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "18.0": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "18.1": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "18.2": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "18.3": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "18.4": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "19.0": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "19.1": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "19.2": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "19.3": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "19.4": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "20.0": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "20.1": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "20.2": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "20.3": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "20.4": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "21.0": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "21.1": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "21.2": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "21.3": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "21.4": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "22.0": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "22.1": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "22.2": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "22.3": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "22.4": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "23.0": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "23.1": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "23.2": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "23.3": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "23.4": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "24.0": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "24.1": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "24.2": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "24.3": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "24.4": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "25.0": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "25.1": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "25.2": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "25.3": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "25.4": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "26.0": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "26.1": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "26.2": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "26.3": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "26.4": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "27.0": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "27.1": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "27.2": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "27.3": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "27.4": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "28.0": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "28.1": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "28.2": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "28.3": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "28.4": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "29.0": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ },
+ "29.1": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "29.2": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "29.3": {
+  "A": "200M, spiking",
+  "B": "200M, dense"
+ },
+ "29.4": {
+  "A": "200M, dense",
+  "B": "200M, spiking"
+ }
+}
