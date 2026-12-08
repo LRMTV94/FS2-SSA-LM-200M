@@ -249,7 +249,9 @@ At width 896, with 14 heads of 64, the matrix products of one generated token in
 
 </div>
 
-The floating point left grows with the width and the heads, not with the square of the width: the decay of the state, 917,728 multiplications per token, almost three quarters of the total, the RMSNorms with their weights, 260,736, the channel gains, 72,576, and the normaliser of the attention, 14,336. Its share falls from 0.86% at 94M to 0.62% here. The synaptic operations are counted as the products they replace: the additions actually performed are that count times the spikes of each input, which the [roadmap](#roadmap) counts on the trained model.
+The floating point left grows with the width and the heads, not with the square of the width: the decay of the state, 917,728 multiplications per token, almost three quarters of the total, the RMSNorms with their weights, 260,736, the channel gains, 72,576, and the normaliser of the attention, 14,336. Its share falls from 0.86% at 94M to 0.62% here. 
+
+The synaptic operations are counted as the products they replace: the additions actually performed are that count times the spikes of each input, which the [roadmap](#roadmap) counts on the trained model.
 
 ---
 
