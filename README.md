@@ -258,7 +258,9 @@ The synaptic operations are counted as the products they replace: the additions 
 
 ## Quick start
 
-Training needs a GPU. `v1.0.0/model.py` is a single-file script like the `model.py` of v2.3.0: it streams and tokenises FineWeb-Edu, then trains the runs listed in `CONFIGS`, saving checkpoints and histories to `OUT`. A run whose history is complete is skipped. `generate.py`, `fluency.py` and `zero_shot.py` are self-contained: they carry the classes of the trained model and read both models from Hugging Face, and `fluency.py` rebuilds the validation split from the FineWeb-Edu stream. `zero_shot.py` also needs lm-eval; its 106,690 requests take about 2.4 hours on one A100, nine tenths of them for the spiking model, and it writes its files after every task of every model, so that it starts again from the first one missing.
+Training needs a GPU. `v1.0.0/model.py` is a single-file script like the `model.py` of v2.3.0: it streams and tokenises FineWeb-Edu, then trains the runs listed in `CONFIGS`, saving checkpoints and histories to `OUT`. A run whose history is complete is skipped. 
+
+`generate.py`, `fluency.py` and `zero_shot.py` are self-contained: they carry the classes of the trained model and read both models from Hugging Face, and `fluency.py` rebuilds the validation split from the FineWeb-Edu stream. `zero_shot.py` also needs lm-eval; its 106,690 requests take about 2.4 hours on one A100, nine tenths of them for the spiking model, and it writes its files after every task of every model, so that it starts again from the first one missing.
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
