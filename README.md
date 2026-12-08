@@ -232,9 +232,27 @@ The dense control keeps the name of the dense control of v2.4.0. The data are th
 
 ## Spikes and floating point, per token
 
-At width 896, with 14 heads of 64, the matrix products of one generated token in the recurrent form, counted as in [the README of 94M](https://github.com/LRMTV94/FS-SSA-LM-100M#spikes-and-floating-point-per-token), are 201.2 million operations: 154.1 million in the four projections of the 16 blocks, 45.0 million in the output head, 1.8 million in the two products of the attention state and 0.2 million in the decay gates. In the spiking model every one of them has a spike operand, so each is an addition where a dense product would be a multiply-accumulate. The multiplications left in floating point, the decay of the state, the RMSNorms, the channel gains and the normaliser of the attention, grow with the width and the heads, not with the square of the width: 1.27 million per token, 0.62% of all the operations, against 0.86% at 94M.
+At width 896, with 14 heads of 64, the matrix products of one generated token in the recurrent form are counted as in [the README of 94M](https://github.com/LRMTV94/FS-SSA-LM-100M#spikes-and-floating-point-per-token), one operation per weight and input. In the spiking model every one of them has a spike operand, so each is a synaptic operation (SO), an addition where a dense product would be a multiply-accumulate (MAC):
+
+<div align="center">
+
+| one token, recurrent form | v2.3, ~94M | spiking model, ~200M |
+| :--- | :---: | :---: |
+| synaptic operations (SO), the matrix products with a spike operand | 93,911,616 | 201,206,656 |
+| of which the four projections of the 16 blocks | 63,700,992 | 154,140,672 |
+| of which the output head | 28,948,032 | 45,030,272 |
+| of which the two products of the attention state | 1,179,648 | 1,835,008 |
+| of which the decay gates | 82,944 | 200,704 |
+| multiply-accumulates (MAC) in the matrix products | 0 | 0 |
+| elementwise multiplications in floating point | 813,456 | 1,265,376 |
+| **floating-point multiplications (MAC) against synaptic operations (SO), share of all the operations** | **0.86%** | **0.62%** |
+
+</div>
+
+The floating point left grows with the width and the heads, not with the square of the width: the decay of the state, 917,728 multiplications per token, almost three quarters of the total, the RMSNorms with their weights, 260,736, the channel gains, 72,576, and the normaliser of the attention, 14,336. Its share falls from 0.86% at 94M to 0.62% here. The synaptic operations are counted as the products they replace: the additions actually performed are that count times the spikes of each input, which the [roadmap](#roadmap) counts on the trained model.
 
 ---
+
 
 ## Quick start
 
@@ -376,3 +394,4 @@ Checkpoints are not in the repository: the pretrained weights are on [Hugging Fa
 ```
 
 Thanks for your.... Attention! 😄
+
