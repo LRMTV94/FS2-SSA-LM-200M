@@ -36,12 +36,12 @@ import torch.nn as nn
 import torch.nn.functional as F
 from huggingface_hub import hf_hub_download
 
-HF_REPO = "Matt-94/FS-SSA-LM-100M"
+HF_REPO = "Matt-94/FS2-SSA-LM-200M"
 SEED = 1234
 
 BLOCK      = 1024
-D_MODEL    = 576
-N_HEADS    = 9
+D_MODEL    = 896
+N_HEADS    = 14
 N_LAYER    = 16
 MLP_RATIO  = 4
 DROPOUT    = 0.

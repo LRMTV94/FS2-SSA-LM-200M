@@ -11,7 +11,6 @@
 #  Evaluation Harness of EleutherAI (lm-eval): the prompts, the splits
 #  and the two accuracies are those of every model evaluated with it,
 #  so the numbers can be set next to theirs.
-
 #    acc       the choice with the highest log-likelihood
 #    acc_norm  the same, with the log-likelihood divided by the length
 #              of the choice in characters, so that a long answer is
@@ -826,17 +825,14 @@ class FSGPT(nn.Module):
 #  under another name, change it here.
 # =====================================================================
 
+
 CONFIGS = [
+    ("v1.0.0/model.pt", "200M, spiking", "ssa", "fs", 3, True, True, BLOCK, True, gamma_ladder(N_HEADS, W_MIN, W_MAX), True),
 
-    ("Dense_Baseline/model.pt", "dense, softmax + GELU", "softmax", "gelu", 2, False, False, BLOCK, False, None, False),
-
-    ("v2.2.0/model.pt", "v2.2, float head", "ssa", "fs", 3, True, True, BLOCK, True, gamma_ladder(N_HEADS, W_MIN, W_MAX), True),
-
-    ("v2.3.0/model.pt", "v2.3, spiking head", "ssa", "fs", 3, True, True, BLOCK, True, gamma_ladder(N_HEADS, W_MIN, W_MAX), True),
+    ("Dense_Baseline/model.pt", "200M, dense", "softmax", "gelu", 2, False, False, BLOCK, False, None, False),
 ]
 
-#  Task names of lm-eval, run in this order. OUT on Drive, when it
-#  mounts, keeps the finished tasks through a disconnection.
+#  Task names of lm-eval, run in this order. OUT on Drive, when itnmounts, keeps the finished tasks through a disconnection.
 
 TASKS = ["arc_easy", "piqa", "hellaswag"]
 LIMIT = None
@@ -996,6 +992,7 @@ def question_row(task, label, s):
 #  a disconnection the same cell goes on from the first one missing, as
 #  long as OUT survives it. With another LIMIT or other weights, start
 #  from an empty OUT.
+# ----------------------------------------------------------------------
 
 SAMPLES = os.path.join(OUT, "zero_shot_samples.jsonl")
 RESULTS = os.path.join(OUT, "zero_shot_results.json")
