@@ -392,8 +392,8 @@ Checkpoints are not in the repository: the pretrained weights are on [Hugging Fa
   title     = {FS$^2$-SSA: Few-Spike, Softmax-Free Spiking Self-Attention},
   year      = {2026},
   publisher = {Zenodo},
-  doi       = {10.5281/zenodo.22950217},
-  url       = {https://doi.org/10.5281/zenodo.22950217}
+  doi       = {10.5281/zenodo.24990750},
+  url       = {https://zenodo.org/records/24990751}
 }
 ```
 
