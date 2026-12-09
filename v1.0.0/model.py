@@ -91,7 +91,7 @@ def gamma_ladder(n_heads, w_min, w_max):
 
 
 # =====================================================================
-#                 MODEL CONFIGURATION (~200 PARAMETERS)
+#                 MODEL CONFIGURATION (~200M PARAMETERS)
 # =====================================================================
 
 BLOCK      = 1024
@@ -136,7 +136,7 @@ gamma_window = lambda g: float("inf") if g >= 1.0 else 1.0 / (1.0 - g)
 #                 with the thresholds above for every K
 #   gamma      -> the per-head ladder: the decay of the fixed runs, the start of the gates otherwise
 #   data_decay -> False: fixed ladder | True: data-dependent decay
-#   name       -> new, the oldest versions are resumed or overwritten
+#   name       -> those of the runs of 94M; TAG keeps the files of this size apart, so those runs are neither resumed nor overwritten
 CONFIGS = [
     ("softmax + gelu 10k", "softmax", "gelu", 2, False, False, BLOCK, False, None, False),
     ("ssa K=3 +/- L g var alpha app data decay width sched spike head", "ssa", "fs", 3, True, True, BLOCK, True, gamma_ladder(N_HEADS, W_MIN, W_MAX), True),
