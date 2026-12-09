@@ -1,8 +1,13 @@
 # =====================================================================
-#  FS^2-SSA v2.3.0 + spiking head: BPE GPT on FineWeb-Edu (~200M)
+#  FS^2-SSA (spiking head): BPE GPT on FineWeb-Edu (~200M)
 #  SPIKING RESIDUAL HIGHWAY EDITION (Membrane Shortcut / All-AC Block)
 #
 #  Single-file Colab script. Runtime > Change runtime type > GPU (A100)
+#
+#  The model of v2.3.0 of the 94M version, scaled to about 200M
+#  parameters: d_model 896, 14 heads and 16 layers, on 20,000 steps.
+#  Every version cited below is one of the 94M version:
+#      https://github.com/LRMTV94/FS-SSA-LM-100M
 #
 #  All linear projections of the blocks (W_qkv, W_proj, W_up, W_down)
 #  are fed by discrete spikes (K steps), turning dense floating-point
@@ -19,31 +24,34 @@
 #                       the fixed ladder, and weight decay pulls it back
 #                       towards the ladder.
 #
-#  v2.2.0 schedules the surrogate gradient. The half-width of the
-#  triangle is c * s for every FS neuron, with s its top threshold (the
-#  learned one), so every site has the same shape relative to its own
-#  code; c goes from WIDTH through the warmup down to WIDTH_END along
-#  the cosine of the learning rate, so the gradient gets closer to the
-#  real forward as the steps get small. The triangle keeps area 1, so
-#  narrowing it changes the shape of the gradient and not its scale;
-#  WIDTH_END = 1 s is the narrowest width at which the backward of a
-#  code never exceeds the slope of its forward. The eval line prints
-#  the gradient norm of the last step, before clipping.
+#  The surrogate gradient is scheduled as in v2.2.0 of the 94M version.
+#  The half-width of the triangle is c * s for every FS neuron, with s
+#  its top threshold (the learned one), so every site has the same
+#  shape relative to its own code; c goes from WIDTH through the warmup
+#  down to WIDTH_END along the cosine of the learning rate, so the
+#  gradient gets closer to the real forward as the steps get small.
+#  The triangle keeps area 1, so narrowing it changes the shape of the
+#  gradient and not its scale; WIDTH_END = 1 s is the narrowest width
+#  at which the backward of a code never exceeds the slope of its
+#  forward. The eval line prints the gradient norm of the last step,
+#  before clipping.
 #
-#  This copy also codes the input of the output head. The final RMSNorm
-#  is read by a signed FS pair, as every other read: the same K, the
-#  thresholds at QK_SIGMA_MULT times the std, the same surrogate and the
-#  same width schedule. W_head, tied to the embedding, then adds columns
-#  instead of multiplying, and no matrix product is left with two float
-#  operands. The head code is built after the init with the random state
-#  put back, so every other weight and every batch are those of the
-#  v2.2.0 run: the two runs are paired step by step. The gradient of
-#  every parameter now goes through the surrogate of this code, since
-#  the loss reaches the residual only through it.
-#  The forward pass gains the head code: the scripts of v2.2.0 need the
-#  same FSGPT to load a checkpoint of this run.
+#  The input of the output head is coded as in v2.3.0 of the 94M
+#  version. The final RMSNorm is read by a signed FS pair, as every
+#  other read: the same K, the thresholds at QK_SIGMA_MULT times the
+#  std, the same surrogate and the same width schedule. W_head, tied to
+#  the embedding, then adds columns instead of multiplying, and no
+#  matrix product is left with two float operands. The head code is
+#  built after the init with the random state put back, as in v2.3.0,
+#  so the other weights and the batches do not depend on it. The
+#  gradient of every parameter goes through the surrogate of this code,
+#  since the loss reaches the residual only through it. A checkpoint
+#  of this run loads into the FSGPT of the scripts of v2.3.0 and
+#  v2.4.0, set to the sizes of this script.
 #
-#  CONFIGS holds one run: the v2.2.0 run, K=3, with the spiking head.
+#  CONFIGS holds the runs at this size: the model of v2.3.0 and its
+#  dense control, Softmax + GELU, on the same 20,000 steps, learning
+#  rate and data.
 # =====================================================================
 
 import glob
