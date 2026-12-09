@@ -91,7 +91,7 @@ def gamma_ladder(n_heads, w_min, w_max):
 
 
 # =====================================================================
-#                 MODEL CONFIGURATION (~94M PARAMETERS)
+#                 MODEL CONFIGURATION (~200 PARAMETERS)
 # =====================================================================
 
 BLOCK      = 1024
@@ -104,8 +104,8 @@ DROPOUT    = 0.0
 MAX_ITERS     = 20000    # target iterations
 EVAL_INTERVAL = 250      # validation every 250 steps
 EVAL_ITERS    = 320      # batches per evaluation
-MICRO_BATCH   = 2        # sequences per GPU forward: 16 does not fit in 80 GB with the data-dependent decay
-GRAD_ACCUM    = 32       # effective batch 32 sequences
+MICRO_BATCH   = 2        # sequences per GPU forward: the spiking model takes about 30 GB at 2 on a 40 GB A100
+GRAD_ACCUM    = 32       # effective batch 2 x 32 = 64 sequences, 65,536 tokens per step
 LR            = 1.0e-3   # peak learning rate
 WARMUP        = 500      # linear warmup steps, 2.5% of 20k
 MIN_LR        = 1.0e-4   # cosine floor, 10% of LR
