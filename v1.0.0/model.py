@@ -105,9 +105,9 @@ MAX_ITERS     = 20000    # target iterations
 EVAL_INTERVAL = 250      # validation every 250 steps
 EVAL_ITERS    = 320      # batches per evaluation
 MICRO_BATCH   = 2        # sequences per GPU forward: 16 does not fit in 80 GB with the data-dependent decay
-GRAD_ACCUM    = 32       # effective batch 64 sequences, 65,536 tokens per step, as before
-LR            = 1.0e-3   # peak learning rate, as in the hybrid, for the three runs
-WARMUP        = 500      # linear warmup steps, 5% of 10k
+GRAD_ACCUM    = 32       # effective batch 32 sequences
+LR            = 1.0e-3   # peak learning rate
+WARMUP        = 500      # linear warmup steps, 2.5% of 20k
 MIN_LR        = 1.0e-4   # cosine floor, 10% of LR
 GRAD_CLIP     = 1.0      # gradient norm clipping, as in v1
 SEEDS         = [1]
@@ -136,9 +136,9 @@ gamma_window = lambda g: float("inf") if g >= 1.0 else 1.0 / (1.0 - g)
 #                 with the thresholds above for every K
 #   gamma      -> the per-head ladder: the decay of the fixed runs, the start of the gates otherwise
 #   data_decay -> False: fixed ladder | True: data-dependent decay
-#   name       -> new, so neither the v2.1.0 runs nor the v2.2.0 run with the float head are resumed or overwritten
+#   name       -> new, the oldest versions are resumed or overwritten
 CONFIGS = [
-    ("softmax + gelu 10k ", "softmax", "gelu", 2, False, False, BLOCK, False, None, False),
+    ("softmax + gelu 10k", "softmax", "gelu", 2, False, False, BLOCK, False, None, False),
     ("ssa K=3 +/- L g var alpha app data decay width sched spike head", "ssa", "fs", 3, True, True, BLOCK, True, gamma_ladder(N_HEADS, W_MIN, W_MAX), True),
 ]
 
