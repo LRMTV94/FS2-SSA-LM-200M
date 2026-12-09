@@ -130,8 +130,8 @@ gamma_window = lambda g: float("inf") if g >= 1.0 else 1.0 / (1.0 - g)
 #   data_decay -> False: fixed ladder | True: data-dependent decay
 #   name       -> new, so neither the v2.1.0 runs nor the v2.2.0 run with the float head are resumed or overwritten
 CONFIGS = [
-    ("softmax + gelu 10k 200M", "softmax", "gelu", 2, False, False, BLOCK, False, None, False),
-    ("ssa K=3 +/- L g var alpha app data decay width sched spike head 200M", "ssa", "fs", 3, True, True, BLOCK, True, gamma_ladder(N_HEADS, W_MIN, W_MAX), True),
+    ("softmax + gelu 10k ", "softmax", "gelu", 2, False, False, BLOCK, False, None, False),
+    ("ssa K=3 +/- L g var alpha app data decay width sched spike head", "ssa", "fs", 3, True, True, BLOCK, True, gamma_ladder(N_HEADS, W_MIN, W_MAX), True),
 ]
 
 # =====================================================================
@@ -154,7 +154,7 @@ else:
 
 os.makedirs(OUT, exist_ok=True)
 
-TAG = "fineweb_100m"
+TAG = "fineweb_200m"
 DATASET_NAME = "HuggingFaceFW/fineweb-edu"
 DATASET_CONFIG = "sample-10BT"
 TARGET_TOKENS = 500_000_000  # Token cache budget
