@@ -1,0 +1,50 @@
+Zero-shot benchmarks, v1.0.0: printed by zero_shot.py from zero_shot_samples.jsonl
+
+============================================================================================
+ arc_easy, zero shot: 2,376 questions, chance 25.0%; 95% intervals over the questions
+============================================================================================
+   arm                       acc        acc_norm     margin, nats
+   200M, spiking   46.42 ±  2.01   42.00 ±  1.99   -1.107 ± 0.257
+   200M, dense     48.65 ±  2.01   44.70 ±  2.00   -0.780 ± 0.242
+
+   paired, 200M, spiking minus 200M, dense, 2,376 questions: above zero, the first arm is better
+     acc           -2.231 ± 1.860 points
+     acc_norm      -2.694 ± 1.580 points
+     margin        -0.327 ± 0.109 nats
+     margin_norm   -0.011 ± 0.008 nats per character
+     acc: right in both 875, only in 200M, spiking 228, only in 200M, dense 281
+
+============================================================================================
+ piqa, zero shot: 1,838 questions, chance 50.0%; 95% intervals over the questions
+============================================================================================
+   arm                       acc        acc_norm     margin, nats
+   200M, spiking   59.68 ±  2.24   58.49 ±  2.25   +1.509 ± 0.768
+   200M, dense     62.30 ±  2.22   61.04 ±  2.23   +1.847 ± 0.742
+
+   paired, 200M, spiking minus 200M, dense, 1,838 questions: above zero, the first arm is better
+     acc           -2.612 ± 1.717 points
+     acc_norm      -2.557 ± 1.792 points
+     margin        -0.338 ± 0.185 nats
+     margin_norm   -0.005 ± 0.004 nats per character
+     acc: right in both 991, only in 200M, spiking 106, only in 200M, dense 154
+
+============================================================================================
+ hellaswag, zero shot: 10,042 questions, chance 25.0%; 95% intervals over the questions
+============================================================================================
+   arm                       acc        acc_norm     margin, nats
+   200M, spiking   27.63 ±  0.87   29.06 ±  0.89  -23.451 ± 0.750
+   200M, dense     28.51 ±  0.88   30.58 ±  0.90  -21.742 ± 0.721
+
+   paired, 200M, spiking minus 200M, dense, 10,042 questions: above zero, the first arm is better
+     acc           -0.876 ± 0.476 points
+     acc_norm      -1.524 ± 0.635 points
+     margin        -1.709 ± 0.148 nats
+     margin_norm   -0.008 ± 0.001 nats per character
+     acc: right in both 2,521, only in 200M, spiking 254, only in 200M, dense 342
+
+============================================================================================
+ ladder, zero shot: acc_norm in percent, 95% intervals over the questions, and the mean over the tasks
+============================================================================================
+   arm                  arc_easy            piqa       hellaswag     mean
+   200M, spiking   42.00 ±  1.99   58.49 ±  2.25   29.06 ±  0.89    43.18
+   200M, dense     44.70 ±  2.00   61.04 ±  2.23   30.58 ±  0.90    45.44

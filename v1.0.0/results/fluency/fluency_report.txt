@@ -1,0 +1,35 @@
+Fluency test, v1.0.0: the summary printed by fluency.py from fluency_samples.jsonl
+
+============================================================================================
+ means over prompts and seeds; loops: rep-4 above 0.3
+============================================================================================
+
+ [published]
+   arm             rep-4   loops  ref loss     pmi     n
+   200M, spiking   0.073    0.0%     2.332   0.089    15
+   200M, dense     0.153    6.7%     2.203   0.105    15
+
+ [hand-written]
+   arm             rep-4   loops  ref loss     pmi     n
+   200M, spiking   0.069    5.0%     2.507   0.093    60
+   200M, dense     0.119   10.0%     2.218   0.116    60
+
+ [validation]
+   arm             rep-4   loops  ref loss     pmi     n
+   200M, spiking   0.090    8.0%     2.538   0.157    75
+   200M, dense     0.166   21.3%     2.214   0.157    75
+   human           0.017    0.0%     2.762   0.227    15
+
+ [all]
+   arm             rep-4   loops  ref loss     pmi     n
+   200M, spiking   0.080    6.0%     2.505   0.125   150
+   200M, dense     0.146   15.3%     2.214   0.136   150
+
+============================================================================================
+ paired: 200M, spiking minus 200M, dense
+   rep-4 and ref loss: below zero, the first arm is better; pmi: above zero, the first arm holds the topic more
+============================================================================================
+   published     rep4 -0.080 ± 0.053   ref_loss +0.129 ± 0.291   pmi -0.016 ± 0.065   (3 prompts)
+   hand-written  rep4 -0.050 ± 0.061   ref_loss +0.289 ± 0.162   pmi -0.023 ± 0.015   (12 prompts)
+   validation    rep4 -0.076 ± 0.041   ref_loss +0.324 ± 0.147   pmi -0.001 ± 0.020   (15 prompts)
+   all           rep4 -0.066 ± 0.030   ref_loss +0.291 ± 0.094   pmi -0.011 ± 0.012   (30 prompts)
